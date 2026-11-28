@@ -72,7 +72,7 @@ class Mago(Entidade):
 
     def receber_dano(self, valor):
         # Logo depois de levar dano, fica invencível por um instante.
-        # Sem isso, um inimigo encostado tiraria vida 60 vezes por segundo.
+        
         if self.tempo_invencivel > 0:
             return
         self.vida -= valor
@@ -82,7 +82,7 @@ class Mago(Entidade):
         return self.vida > 0
 
     def desenhar(self, tela):
-        # Pisca enquanto está invencível (some em um décimo de segundo, aparece no outro)
+        # Pisca enquanto está invencível 
         if self.tempo_invencivel > 0 and int(self.tempo_invencivel * 10) % 2 == 1:
             return
         tela.blit(self.imagem, self.rect)
