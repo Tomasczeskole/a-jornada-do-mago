@@ -1,4 +1,4 @@
-# Menu.py - tela inicial com as opções e os comandos (requisito do trabalho)
+# Menu.py - tela inicial com as opções e os comandos 
 import sys
 
 import pygame
@@ -14,7 +14,7 @@ class Menu:
     def __init__(self, janela, fundo):
         self.janela = janela
         self.fundo = fundo.copy()
-        # Escurece o fundo com uma película preta semitransparente (texto fica legível)
+        
         pelicula = pygame.Surface(fundo.get_size())
         pelicula.set_alpha(150)
         self.fundo.blit(pelicula, (0, 0))
