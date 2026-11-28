@@ -1,18 +1,18 @@
-# Const.py - todas as constantes do jogo. Para ajustar a dificuldade, mexa aqui.
+# Const.py - todas as constantes do jogo.
 from enum import Enum
 
 import pygame
 
 NOME_JOGO = "A Jornada do Mago"
 
-# Janela: sprites de 16x16 desenhados 3x maiores -> cada tile tem 48 px
+
 ESCALA = 3
 TILE = 16 * ESCALA
 LARGURA = TILE * 20          # 960
 ALTURA = TILE * 14           # 672
 FPS = 60
 
-# Área onde dá para andar: o mapa menos a borda de árvores
+
 ARENA = pygame.Rect(TILE, TILE, LARGURA - 2 * TILE, ALTURA - 2 * TILE)
 
 # Cores (R, G, B)
@@ -24,7 +24,7 @@ VERMELHO = (220, 60, 60)
 AZUL = (80, 140, 255)
 ROXO = (170, 90, 230)
 
-# Comandos mostrados no menu (requisito do trabalho)
+
 CONTROLES = [
     "W A S D  -  Andar",
     "ESPAÇO  -  Soltar bola de fogo",
@@ -40,7 +40,7 @@ class Resultado(Enum):
 
 
 class Direcao(Enum):
-    # o valor de cada direção é o próprio vetor (x, y)
+   
     CIMA = (0, -1)
     BAIXO = (0, 1)
     ESQUERDA = (-1, 0)
@@ -49,19 +49,19 @@ class Direcao(Enum):
 
 # Mago
 VIDA_MAGO = 100
-VELOCIDADE_MAGO = 220        # pixels por segundo
+VELOCIDADE_MAGO = 220        
 DANO_MAGO = 25
 MANA_MAX = 100
 CUSTO_ATAQUE = 20
-REGENERACAO_MANA = 15        # mana por segundo
-TEMPO_INVENCIVEL = 0.6       # segundos piscando depois de levar dano
+REGENERACAO_MANA = 15        
+TEMPO_INVENCIVEL = 0.6       
 
-# Projéteis
+
 VELOCIDADE_BOLA_FOGO = 420
 VELOCIDADE_BOLA_SOMBRA = 260
 DANO_BOLA_SOMBRA = 18
 
-# Inimigos: imagem, vida, velocidade e dano ao encostar
+
 INIMIGOS = {
     'aranha': {'imagem': 'inimigos/aranha.png', 'vida': 40, 'velocidade': 90, 'dano': 10},
     'fantasma': {'imagem': 'inimigos/fantasma.png', 'vida': 55, 'velocidade': 105, 'dano': 12},
@@ -69,13 +69,13 @@ INIMIGOS = {
     'boss': {'imagem': 'inimigos/boss.png', 'vida': 400, 'velocidade': 80, 'dano': 20},
 }
 
-# As 3 waves: cada uma é a lista de inimigos que nascem juntos
+
 WAVES = [
     ['aranha', 'aranha', 'aranha', 'aranha'],
     ['fantasma', 'fantasma', 'fantasma', 'fantasma'],
     ['boss', 'morcego', 'morcego'],
 ]
 
-# Boss: persegue por um tempo, para piscando (aviso) e dispara em cruz
+
 TEMPO_PERSEGUIR = 3.0
 TEMPO_PREPARAR = 1.0
